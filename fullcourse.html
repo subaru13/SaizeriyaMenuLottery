@@ -29,13 +29,33 @@
     <div id="category-list" class="category-list" aria-label="カテゴリー"></div>
   </section>
   <section class="panel">
-    <div class="actions"><button class="btn btn-primary" id="draw-button" type="button">🍽️ フルコースを抽選</button></div>
-    <div id="course-result" style="margin-top:18px">
-      <div class="result-placeholder">カテゴリーを選んで、フルコースを抽選してください。</div>
+    <div class="section-heading"><div><div class="eyebrow">OMAKASE COURSE</div><h2>抽選モード</h2></div></div>
+    <div class="segmented" role="radiogroup" aria-label="抽選モード">
+      <label><input type="radio" name="course-mode" value="omakase" checked><span>おまかせ（予算・人数）</span></label>
+      <label><input type="radio" name="course-mode" value="classic"><span>カテゴリーごと1品</span></label>
+    </div>
+    <div id="omakase-controls">
+      <div class="controls-grid">
+        <label class="field"><span>人数</span><span class="field-input"><input id="people" type="number" inputmode="numeric" min="1" max="20" step="1" value="2"><span class="field-unit">人</span></span></label>
+        <label class="field"><span>合計予算</span><span class="field-input"><input id="course-budget" type="number" inputmode="numeric" min="100" max="200000" step="100" value="3000"><span class="field-unit">円</span></span></label>
+        <div class="field"><span>1人あたり</span><span class="field-input field-output"><output id="per-person" class="price">1,500円</output></span></div>
+        <p class="controls-note">人数と予算に合わせて、前菜・主菜・サイド・デザート・ドリンクの構成と数量を調整し、合計が予算内に収まるコースを抽選します。選択中のカテゴリーだけを使います（物販はおまかせの対象外です）。</p>
+      </div>
+      <div class="preset-row" aria-label="1人あたり予算のプリセット">
+        <span class="preset-label">1人あたり</span>
+        <button class="chip" type="button" data-per-person="1000">1,000円</button>
+        <button class="chip" type="button" data-per-person="1500">1,500円</button>
+        <button class="chip" type="button" data-per-person="2000">2,000円</button>
+        <button class="chip" type="button" data-per-person="3000">3,000円</button>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:18px"><button class="btn btn-primary" id="draw-button" type="button">🍽️ おまかせフルコースを抽選</button></div>
+    <div id="course-result" style="margin-top:18px" aria-live="polite">
+      <div class="result-placeholder">人数と予算を決めて、おまかせフルコースを抽選してください。</div>
     </div>
     <div class="actions" style="margin-top:12px"><button class="btn" id="copy-result" type="button" disabled>コースをコピー</button></div>
   </section>
 </main>
-<footer class="footer">各カテゴリーから1品ずつ抽選します。</footer>
+<footer class="footer">おまかせは予算内で構成と数量を調整します。「カテゴリーごと1品」は各カテゴリーから1品ずつ抽選します。</footer>
 <script src="app.js" defer></script>
 </body></html>

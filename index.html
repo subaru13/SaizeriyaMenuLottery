@@ -29,7 +29,17 @@
     <div id="category-list" class="category-list" aria-label="カテゴリー"></div>
   </section>
   <section class="panel">
-    <div class="actions"><button class="btn btn-primary" id="draw-button" type="button">🎲 抽選する</button></div>
+    <div class="section-heading"><div><div class="eyebrow">DRAW MODE</div><h2>抽選モード</h2></div></div>
+    <div class="segmented" role="radiogroup" aria-label="抽選モード">
+      <label><input type="radio" name="draw-mode" value="single" checked><span>単品抽選</span></label>
+      <label><input type="radio" name="draw-mode" value="budget"><span>予算内で複数抽選</span></label>
+    </div>
+    <div id="budget-controls" class="controls-grid" hidden>
+      <label class="field"><span>予算</span><span class="field-input"><input id="budget" type="number" inputmode="numeric" min="100" max="100000" step="100" value="1500"><span class="field-unit">円</span></span></label>
+      <label class="field"><span>最大品数</span><span class="field-input"><input id="max-items" type="number" inputmode="numeric" min="1" max="20" step="1" value="5"><span class="field-unit">品</span></span></label>
+      <p class="controls-note">選択中のカテゴリーから、合計が予算内に収まる組み合わせを抽選します。同じメニューは重複しません。</p>
+    </div>
+    <div class="actions" style="margin-top:18px"><button class="btn btn-primary" id="draw-button" type="button">🎲 抽選する</button></div>
     <div id="result" class="result-placeholder" aria-live="polite" style="margin-top:18px">カテゴリーを選んで、抽選ボタンを押してください。</div>
     <div class="actions" style="margin-top:12px">
       <button class="btn" id="redraw-button" type="button" disabled>もう一度引く</button>
